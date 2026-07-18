@@ -1,0 +1,2 @@
+<script setup lang="ts">import type { Conversation } from '@/types'; defineProps<{ conversations: Conversation[]; currentId?: string }>(); defineEmits<{ select: [id: string]; create: [] }>()</script>
+<template><aside class="chat-sidebar"><button class="new-chat" @click="$emit('create')">+ Nueva conversación</button><button v-for="conversation in conversations" :key="conversation.id" :class="{ active: conversation.id === currentId }" @click="$emit('select', conversation.id)">{{ conversation.title }}</button></aside></template>

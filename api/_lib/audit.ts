@@ -1,0 +1,2 @@
+import { getAdminSupabase } from './supabase-admin.js'
+export async function audit(actorId: string, action: string, targetType: string, targetId?: string, metadata: Record<string, unknown> = {}) { try { await getAdminSupabase().from('audit_logs').insert({ actor_clerk_user_id: actorId, action, target_type: targetType, target_id: targetId, metadata }) } catch { /* Audit failures must not disclose internals to the citizen. */ } }

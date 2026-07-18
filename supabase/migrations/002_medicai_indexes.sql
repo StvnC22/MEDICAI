@@ -1,0 +1,10 @@
+create index conversations_owner_updated_idx on public.conversations(clerk_user_id, updated_at desc);
+create index messages_conversation_created_idx on public.messages(conversation_id, created_at);
+create index health_cases_owner_created_idx on public.health_cases(clerk_user_id, created_at desc);
+create index health_cases_review_idx on public.health_cases(requires_human_review, priority, created_at desc) where requires_human_review;
+create index health_services_search_idx on public.health_services(city, sector, service_type) where active;
+create index health_services_emergency_idx on public.health_services(city, emergency) where active and emergency;
+create index health_content_active_idx on public.approved_health_content(topic) where active and approval_status = 'APPROVED';
+create index case_followups_due_idx on public.case_followups(status, scheduled_at) where status = 'PENDING';
+create index case_reviews_pending_idx on public.case_reviews(status, created_at) where status = 'PENDING';
+create index audit_logs_target_idx on public.audit_logs(target_type, target_id, created_at desc);

@@ -1,0 +1,1 @@
+export function emergencyTemplate() { return 'Esto podría requerir atención inmediata. Si hay dificultad para respirar, dolor intenso en el pecho, pérdida de conciencia, convulsiones, sangrado abundante o riesgo de hacerte daño, llama ahora al número local de emergencias o acude al servicio de emergencia más cercano. Si puedes hacerlo sin retrasarte, ¿estás acompañado?' }

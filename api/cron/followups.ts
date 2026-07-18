@@ -1,0 +1,3 @@
+import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { processDueFollowups } from '../_lib/health/followup-manager.js'; import { handleError, json } from '../_lib/response.js'
+export default async function handler(req: VercelRequest, res: VercelResponse) { if (req.method !== 'GET') return res.status(405).end(); if (!process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) return res.status(401).json({ error: { code: 'UNAUTHENTICATED', message: 'No autorizado.' } }); try { const processed = await processDueFollowups('system:vercel-cron'); return json(res, 200, { processed: processed.length }) } catch (error) { return handleError(res, error) } }

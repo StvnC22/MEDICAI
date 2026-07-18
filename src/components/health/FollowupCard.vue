@@ -1,0 +1,2 @@
+<script setup lang="ts">import type { Followup } from '@/types'; import { shortDate } from '@/lib/formatters'; defineProps<{ followup: Followup }>()</script>
+<template><article class="followup-card"><strong>{{ followup.type.replace('_', ' ') }}</strong><span>{{ shortDate(followup.scheduledAt) }}</span><small>{{ followup.status }}<template v-if="followup.outcome"> · {{ followup.outcome }}</template></small></article></template>

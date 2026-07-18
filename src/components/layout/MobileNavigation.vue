@@ -1,0 +1,1 @@
+<template><nav class="mobile-navigation" aria-label="Navegación móvil"><RouterLink to="/dashboard">Inicio</RouterLink><RouterLink to="/chat">Orientación</RouterLink><RouterLink to="/services">Servicios</RouterLink></nav></template>

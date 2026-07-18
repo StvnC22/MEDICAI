@@ -1,0 +1,4 @@
+import { orchestratorSchema, type Orchestration } from '../schemas/orchestrator.schema.js'
+import { runStructured } from './openai-client.js'
+import { SAFETY_RULES } from './prompts.js'
+export async function orchestrate(message: string, emergency: boolean): Promise<Orchestration> { const fallback: Orchestration = { intent: emergency ? 'EMERGENCY' : 'GENERAL_HEALTH', goal: 'Brindar orientación de acceso segura', requiredAgents: emergency ? ['TRIAGE'] : ['TRIAGE'], missingInformation: [], needsServiceSearch: /centro|servicio|hospital|clinica/i.test(message), needsApprovedContent: /tramite|cita|vacuna|prevencion/i.test(message), needsImmediateAction: emergency }; return (await runStructured(orchestratorSchema, 'medicai_orchestration', `${SAFETY_RULES}\nClasifica la intención y no respondas al ciudadano.`, message, fallback)).value }

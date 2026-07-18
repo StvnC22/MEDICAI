@@ -1,0 +1,5 @@
+<script setup lang="ts">
+import type { ChatMessage as Message } from '@/types'; import ServiceCard from '@/components/health/ServiceCard.vue'; import SourceCard from '@/components/health/SourceCard.vue'; import PriorityBadge from '@/components/health/PriorityBadge.vue'; import { useSpeech } from '@/composables/useSpeech'
+defineProps<{ message: Message }>(); const { speak } = useSpeech()
+</script>
+<template><article class="chat-message" :class="`chat-message--${message.role}`"><div class="chat-message__meta"><strong>{{ message.role === 'user' ? 'Tú' : 'MedicAI' }}</strong><PriorityBadge v-if="message.priority" :priority="message.priority" /></div><p>{{ message.content }}</p><button v-if="message.role === 'assistant'" class="text-button" @click="speak(message.content)">Escuchar</button><div v-if="message.services?.length" class="service-list"><ServiceCard v-for="service in message.services" :key="service.id" :service="service" /></div><div v-if="message.sources?.length" class="source-list"><SourceCard v-for="source in message.sources" :key="source.id" :source="source" /></div></article></template>

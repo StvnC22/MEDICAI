@@ -1,0 +1,1 @@
+<template><main class="not-found"><p class="eyebrow">404</p><h1>No encontramos esa página.</h1><RouterLink class="app-button app-button--primary" to="/">Volver a MedicAI</RouterLink></main></template>

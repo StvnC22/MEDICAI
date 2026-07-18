@@ -1,0 +1,4 @@
+import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { z } from 'zod'; import { requireRole } from '../_lib/auth.js'; import { getAdminSupabase } from '../_lib/supabase-admin.js'; import { handleError, json } from '../_lib/response.js'
+const schema = z.object({ id: z.string().uuid(), active: z.boolean().optional(), sourceUrl: z.string().url().optional(), verifiedAt: z.string().datetime().optional() })
+export default async function handler(req: VercelRequest, res: VercelResponse) { if (req.method !== 'PATCH') return res.status(405).end(); try { await requireRole(req, ['ADMIN']); const input = schema.parse(req.body); const { id, sourceUrl, verifiedAt, ...rest } = input; const { data, error } = await getAdminSupabase().from('health_services').update({ ...rest, source_url: sourceUrl, verified_at: verifiedAt }).eq('id', id).select().single(); if (error) throw error; return json(res, 200, data) } catch (error) { return handleError(res, error) } }

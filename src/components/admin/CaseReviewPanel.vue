@@ -1,0 +1,2 @@
+<script setup lang="ts">import type { HealthCase } from '@/types'; import PriorityBadge from '@/components/health/PriorityBadge.vue'; defineProps<{ item: HealthCase }>()</script>
+<template><article class="case-card"><div><h3>{{ item.reason }}</h3><p>Revisión humana: {{ item.requiresHumanReview ? 'requerida' : 'no requerida' }}</p></div><PriorityBadge :priority="item.priority" /></article></template>

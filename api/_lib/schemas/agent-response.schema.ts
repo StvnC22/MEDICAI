@@ -1,0 +1,3 @@
+import { z } from 'zod'
+export const agentResponseSchema = z.object({ reply: z.string().min(1).max(1800), priorityExplanation: z.string().max(500), nextQuestion: z.string().max(280).nullable(), serviceIds: z.array(z.string().uuid()).max(6), sourceIds: z.array(z.string().uuid()).max(6), requiresFollowup: z.boolean(), followupType: z.enum(['confirm_attention', 'send_reminder', 'human_review', 'close_case', 'reopen_case']).nullable(), followupDelayHours: z.number().int().min(1).max(720).nullable(), showEmergencyBanner: z.boolean(), showHumanReviewButton: z.boolean() })
+export type AgentResponse = z.infer<typeof agentResponseSchema>

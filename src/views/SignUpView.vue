@@ -1,0 +1,2 @@
+<script setup lang="ts">import { SignUp } from '@clerk/vue'; import { hasClerkConfiguration } from '@/lib/clerk'; import AppCard from '@/components/common/AppCard.vue'</script>
+<template><main class="auth-page"><AppCard title="Crear cuenta"><SignUp v-if="hasClerkConfiguration" routing="path" path="/sign-up" sign-in-url="/sign-in" /><template v-else><p>Agrega la clave pública de Clerk para habilitar el registro.</p><RouterLink to="/dashboard">Abrir modo de demostración</RouterLink></template></AppCard></main></template>

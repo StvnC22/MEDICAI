@@ -1,0 +1,1 @@
+<template><aside class="emergency-banner" role="alert"><strong>Posible situación urgente</strong><p>Si hay riesgo inmediato, llama al número local de emergencias o acude al servicio de emergencia más cercano. No esperes una respuesta en línea.</p></aside></template>

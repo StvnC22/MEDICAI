@@ -1,0 +1,3 @@
+import { z } from 'zod'
+import { prioritySchema } from './triage.schema.js'
+export const chatApiResponseSchema = z.object({ reply: z.string(), conversation: z.object({ id: z.string().uuid() }), case: z.object({ id: z.string().uuid(), priority: prioritySchema, priorityScore: z.number().int().min(0).max(100), status: z.string(), warningSigns: z.array(z.string()), requiresHumanReview: z.boolean() }), services: z.array(z.unknown()), sources: z.array(z.unknown()), followUp: z.object({ required: z.boolean(), type: z.string().nullable(), scheduledAt: z.string().nullable() }), ui: z.object({ showEmergencyBanner: z.boolean(), showServiceCards: z.boolean(), showHumanReviewButton: z.boolean() }) })

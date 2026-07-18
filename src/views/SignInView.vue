@@ -1,0 +1,2 @@
+<script setup lang="ts">import { SignIn } from '@clerk/vue'; import { hasClerkConfiguration } from '@/lib/clerk'; import AppCard from '@/components/common/AppCard.vue'</script>
+<template><main class="auth-page"><AppCard title="Ingresar a MedicAI"><SignIn v-if="hasClerkConfiguration" routing="path" path="/sign-in" sign-up-url="/sign-up" /><template v-else><p>Configura <code>VITE_CLERK_PUBLISHABLE_KEY</code> para habilitar el inicio de sesión seguro con Clerk.</p><RouterLink to="/dashboard">Abrir modo de demostración</RouterLink></template></AppCard></main></template>

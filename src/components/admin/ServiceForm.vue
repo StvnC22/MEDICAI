@@ -1,0 +1,2 @@
+<script setup lang="ts">import { reactive } from 'vue'; const form = reactive({ name: '', city: 'Manta', source: '' }); defineEmits<{ submit: [value: typeof form] }>()</script>
+<template><form class="inline-form" @submit.prevent="$emit('submit', form)"><input v-model="form.name" aria-label="Nombre del servicio" placeholder="Servicio" required /><input v-model="form.city" aria-label="Ciudad" required /><input v-model="form.source" aria-label="Fuente verificable" placeholder="Fuente" required /><button class="app-button app-button--primary">Guardar</button></form></template>
