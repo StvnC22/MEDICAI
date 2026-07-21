@@ -18,9 +18,16 @@ async function waitForClerk(): Promise<ClerkBrowser | undefined> {
 }
 
 export async function requireAuth(to: RouteLocationNormalized) {
+  const needsClerk = to.meta.requiresAuth || to.name === 'sign-in' || to.name === 'sign-up'
+  const clerk = needsClerk && hasClerkConfiguration ? await waitForClerk() : undefined
+  const signedIn = Boolean(clerk?.user)
+
+  if ((to.name === 'sign-in' || to.name === 'sign-up') && signedIn) {
+    return { name: 'dashboard' }
+  }
+
   if (!to.meta.requiresAuth) return true
   if (!hasClerkConfiguration) return { name: 'sign-in', query: { redirect: to.fullPath } }
 
-  const clerk = await waitForClerk()
-  return clerk?.user ? true : { name: 'sign-in', query: { redirect: to.fullPath } }
+  return signedIn ? true : { name: 'sign-in', query: { redirect: to.fullPath } }
 }

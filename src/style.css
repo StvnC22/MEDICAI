@@ -55,7 +55,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 /* Public landing */
 .public-layout { min-height: 100vh; overflow: hidden; }
 .landing-header { display: flex; width: min(1180px, 100%); align-items: center; justify-content: space-between; margin: auto; padding: 1.3rem 1.5rem; }
-.landing-header > div { display: flex; align-items: center; gap: .9rem; }
+.landing-header > div,
+.public-auth-nav { display: flex; align-items: center; gap: .9rem; }
 .brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--navy); font-size: 1.25rem; font-weight: 850; letter-spacing: -.045em; }
 .brand:hover { color: var(--navy); }
 .brand span span { color: var(--turquoise); }
@@ -252,7 +253,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 @media (max-width: 560px) {
-  .landing-header > div { gap: .55rem; }
+  .landing-header > div,
+  .landing-header .public-auth-nav { gap: .55rem; }
   .landing-header .app-button { min-height: 38px; padding: .5rem .65rem; }
   .feature-grid, .dashboard-grid { grid-template-columns: 1fr; }
   .agent-section ol { grid-template-columns: 1fr; }
