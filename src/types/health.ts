@@ -13,6 +13,8 @@ export interface HealthService {
   emergency: boolean
   accessibility: string[]
   isDemo: boolean
+  /** Visible only in administrative views; public queries return active records. */
+  active?: boolean
   verifiedAt?: string
 }
 

@@ -4,17 +4,16 @@ MedicAI orienta a personas de Manta y Ecuador para acceder al servicio de salud 
 
 ## Arquitectura
 
-Vue 3 + Vite → Clerk → Vercel Functions → Safety Gate + agentes GPT-5.6 → Supabase. Toda la automatización está implementada directamente en TypeScript.
-
-Los cinco componentes de IA son orquestación, clasificación, consulta de servicios, consulta de contenido aprobado y respuesta final. El Safety Gate y el validador final son código determinista y se ejecutan antes/después de la IA.
+Vue 3 + Vite → Clerk → Vercel Functions → Safety Gate + agentes GPT-5.6 → Supabase. Clerk gestiona el inicio de sesión; Supabase guarda los perfiles, conversaciones, casos y directorio. Las claves de servidor nunca llegan al navegador.
 
 ## Inicio local
 
 ```bash
-cp .env.example .env.local
 npm install
-npm run dev
+npm run dev:functions
 ```
+
+Completa `.env.local` con las variables de `.env.example` y abre la dirección de Vercel, normalmente `http://localhost:3000`. `npm run dev` sirve solo para diseño con Vite; no ejecuta las rutas `/api`.
 
 Ejecuta las migraciones de `supabase/migrations` en orden. Después valida:
 
@@ -24,12 +23,14 @@ npm test
 npm run build
 ```
 
-Sin claves, las pantallas muestran una configuración clara y un modo de demostración con datos señalados como ficticios; no simulan integraciones reales.
-
 ## Variables
 
-Consulta `.env.example`. Las variables `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SIGNING_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY` y `CRON_SECRET` solo se usan en Vercel Functions.
+Consulta `.env.example`. `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SIGNING_SECRET`, `SUPABASE_SECRET_KEY` (o la clave heredada `SUPABASE_SERVICE_ROLE_KEY`), `OPENAI_API_KEY` y `CRON_SECRET` solo se usan en Functions.
+
+## Datos de demostración
+
+Los registros que continúan siendo demostrativos se identifican dentro de la interfaz. Sustitúyelos por fuentes oficiales verificadas antes de uso público.
 
 ## Despliegue
 
-Consulta [Vercel](docs/VERCEL_DEPLOY.md), [Clerk](docs/CLERK_SETUP.md), [Supabase](docs/SUPABASE_SETUP.md) y [OpenAI](docs/OPENAI_SETUP.md). Antes de producción, sustituye todos los registros de demostración por información oficial verificada y completa una revisión de seguridad y de contenido clínico.
+Consulta [Vercel](docs/VERCEL_DEPLOY.md), [Clerk](docs/CLERK_SETUP.md), [Supabase](docs/SUPABASE_SETUP.md) y [OpenAI](docs/OPENAI_SETUP.md). Antes de producción, revisa las variables por entorno, configura el webhook de Clerk y sustituye los registros demostrativos por información oficial verificada.
