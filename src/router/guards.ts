@@ -23,7 +23,7 @@ export async function requireAuth(to: RouteLocationNormalized) {
   const signedIn = Boolean(clerk?.user)
 
   if ((to.name === 'sign-in' || to.name === 'sign-up') && signedIn) {
-    return { name: 'dashboard' }
+    return { name: 'chat' }
   }
 
   if (!to.meta.requiresAuth) return true

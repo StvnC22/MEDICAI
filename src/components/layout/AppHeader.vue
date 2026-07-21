@@ -9,7 +9,7 @@ defineEmits<{ toggleMenu: [] }>()
 
 <template>
   <header class="app-header">
-    <RouterLink to="/dashboard" class="brand">
+    <RouterLink to="/chat" class="brand">
       <span class="brand-mark"><Stethoscope :size="20" /></span>
       <span>Medic<span>AI</span></span>
     </RouterLink>
